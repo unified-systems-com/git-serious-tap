@@ -19,7 +19,7 @@ from pathlib import Path
 _PKG_ROOT = Path(__file__).resolve().parent.parent
 _SCHEDULE = _PKG_ROOT / "grift" / "schedule.grift.json"
 _COLLECTOR = "github_core:github_core"
-_SECRET = "github_core:collector"
+_ENVELOPE_REF = "github_core:collector"
 #: The owner-ruled GitHub configuration (Q49/Q52/Q53, 2026-12-02): exactly what the repos-only
 #: envelope collected before github_core 0.15.3, with its old default initial_run_limit.
 _RULED_SETTINGS = {
@@ -77,8 +77,8 @@ def test_the_configuration_keeps_the_owner_ruled_scope_and_names_the_declared_en
     record = _record("git_serious")
     entry = _entry()
     assert entry["settings"] == _RULED_SETTINGS
-    assert entry["secret"] == _SECRET
-    assert _SECRET in {f"{s['scope']}:{s['key']}" for s in record["required_secrets"]}
+    assert entry["secret"] == _ENVELOPE_REF
+    assert _ENVELOPE_REF in {f"{s['scope']}:{s['key']}" for s in record["required_secrets"]}
 
 
 def test_the_configuration_settings_pass_the_collectors_schema() -> None:
