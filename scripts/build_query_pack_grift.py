@@ -185,8 +185,8 @@ def build() -> dict:
         # type this pack names at version 1 (req-grift-header-versions rule 12).
         "metadata": {
             "grift_version": "1",
-            "spine_version": 1,
-            "type_versions": {"USES_PANEL": 1, "USES_SEARCH": 1, "batch": 1, "page": 1, "panel": 1, "search": 1},
+            "spine_version": 2,  # the 0.6.0 record floor (spine 2, batch 2)
+            "type_versions": {"USES_PANEL": 1, "USES_SEARCH": 1, "batch": 2, "page": 1, "panel": 1, "search": 1},
         },
         "_reserved": {},
         "batches": [
