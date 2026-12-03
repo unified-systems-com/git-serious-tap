@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0](https://github.com/unified-systems-com/git-serious-tap/compare/v0.1.4...v0.2.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **tap:** requires tap 0.6.4 and github_core 0.15.2. The schedule now targets github_core's run configuration, and every profile that seeds git_serious must seed github_core's run_configuration bundle.
+
+### Features
+
+* **tap:** cut over to tap v0.6.4 ([362e452](https://github.com/unified-systems-com/git-serious-tap/commit/362e45206394d3b19581aa6d5d3afc6f920e76f0))
+
+
+### Bug Fixes
+
+* **queries:** generate the query-pack bundle at the 0.6 header floors ([91f3a5e](https://github.com/unified-systems-com/git-serious-tap/commit/91f3a5e17aae63a6e03e14bc965b1ec6ad161d18))
+
 ## [0.1.4](https://github.com/unified-systems-com/git-serious-tap/compare/v0.1.3...v0.1.4) (2026-11-25)
 
 
