@@ -156,6 +156,32 @@ supply chain and SBOM (R-8, R-22 — product-map entries, `supply_chain_core`); 
 OCSF proposal (R-21 — after a second forge); the plugin hitlist (R-19 — ecosystem, not product);
 "model the world, then learn from the model" (R-25's general form — a TAP-wide method).
 
+## Core Floor And Composition
+
+From v0.2.0 git-serious requires **tap 0.6.4** (`requires_tap = ">=0.6.4"`). It ships no models,
+migrations or collectors, so neither the 0.6.0 migration reset nor the 0.6.4 run report changes its
+code. The floor moves because everything it composes moved:
+
+- **Dependencies.** github_core 0.15.2, administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.3.0
+  require tap 0.6.4; identity_core 0.2.0, git_core 0.2.0, computing_core 0.13.0 and sigstore_core
+  0.6.0 require 0.6.0. Those are the floors in `pyproject.toml` and `tap-plugin.toml`, and both boot
+  records pin exactly those releases by tag and commit.
+- **GRIFT headers.** tap 0.6.0 refuses a bundle header below the record floors, so every bundle
+  states `spine_version` 2 and `batch` 2.
+- **The github_core schedule** (`grift/schedule.grift.json`) targets github_core's one
+  `not_configurable` run configuration (`01a225ae-fd4f-7843-9d0e-a9bbc362c844`, seeded by github_core's
+  `run_configuration` bundle), not the collector's derived id. tap 0.6.0 refuses a schedule that targets
+  a collector (`req-tap-cares-runconfig-selection-1`). The bundle states `schedule` 3 and
+  `SCHEDULED_TARGET` 2, the floors core declares.
+- **Boot records.** A profile that seeds a schedule must seed the configuration it targets; boot does
+  not pull it in (`req-tap-cares-runconfig-seed-guard-3`). Both records (`ci` and the `git_serious`
+  product record) therefore seed github_core's `run_configuration` bundle as their first step. The
+  product record's `fire-collector` step for `github_core:github_core` needs no `configuration`,
+  because that collector has exactly one.
+
+Up to v0.1.4 git-serious required tap 0.4.9. Those releases do not boot on tap 0.6: their GRIFT
+headers are below the floors, and their schedule targets the collector.
+
 ## Gaps
 
 **Unwritten — tap#210.** The gap list must be re-derived against current reality, not carried from

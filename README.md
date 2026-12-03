@@ -41,6 +41,14 @@ critical of critical paths: the one that ships your software.
 2. Run the install / configure skill.
 3. Tailor it to your liking.
 
+## Requires
+
+tap **0.6.4** or later, with github_core 0.15.2, identity_core 0.2.0, git_core 0.2.0 and
+administrivia 0.4.0 (zizmor 0.3.0 when installed). From v0.2.0 the product record seeds github_core's
+run configuration first, and the ten-minute github_core schedule targets that configuration, not the
+collector. Releases up to v0.1.4 require tap 0.4.9 and do not boot on tap 0.6.
+`specs/spec-git-serious-product.md` § Core Floor And Composition has the detail.
+
 ## Key concepts
 
 **Master complexity.** git-serious distills what you actually need to know so you can master

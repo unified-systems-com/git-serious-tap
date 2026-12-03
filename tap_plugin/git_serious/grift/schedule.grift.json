@@ -1,11 +1,11 @@
 {
   "metadata": {
     "grift_version": "1",
-    "spine_version": 1,
+    "spine_version": 2,
     "type_versions": {
-      "SCHEDULED_TARGET": 1,
-      "batch": 1,
-      "schedule": 1
+      "SCHEDULED_TARGET": 2,
+      "batch": 2,
+      "schedule": 3
     }
   },
   "_reserved": {},
@@ -20,7 +20,7 @@
       "batch_node": {
         "source": "plugins.git_serious.grift.schedule",
         "name": "git-serious collector schedule v0.1.0",
-        "description": "The re-fire path for the github_core collector (github-core#33): a tap_cares Schedule that fires it every ten minutes, so the status wall, the graph badges and the workflow pages read the collector's incremental run fetch instead of a boot-time snapshot. The consumer owns the instance (the samsite/aws_core precedent): git-serious decides the cadence, github_core owns the collector. Each fire is incremental — one call per repository for runs newer than the latest on the grid — so ten minutes costs ~20 rate-limit points per fire on a 20-repository account. The SCHEDULED_TARGET edge names the collector by its derived id uuid5(NAMESPACE_COLLECTOR, 'github_core:github_core'); the schedule-grift-targets guard fails authoring-time drift."
+        "description": "The re-fire path for the github_core collector (github-core#33): a tap_cares Schedule that fires it every ten minutes, so the status wall, the graph badges and the workflow pages read the collector's incremental run fetch instead of a boot-time snapshot. The consumer owns the instance (the samsite/aws_core precedent): git-serious decides the cadence, github_core owns the collector. Each fire is incremental — one call per repository for runs newer than the latest on the grid — so ten minutes costs ~20 rate-limit points per fire on a 20-repository account. The SCHEDULED_TARGET edge names the collector's one not_configurable run configuration, 01a225ae-fd4f-7843-9d0e-a9bbc362c844, which github_core seeds in its run_configuration bundle (github_core >= 0.15.0), not the collector: tap 0.6 refuses a schedule that targets a collector (req-tap-cares-runconfig-selection-1). A profile that seeds this bundle seeds that configuration too (req-tap-cares-runconfig-seed-guard-3); the schedule-grift-targets guard and boot preflight fail a target that does not resolve."
       },
       "nodes": [
         {
@@ -49,7 +49,7 @@
           },
           "edge": {
             "from_entity_id": "01a0640a-33fa-7318-9ba6-f430eed07307",
-            "to_entity_id": "8e6d0bcf-e997-50e8-ab56-f22ca82528ef",
+            "to_entity_id": "01a225ae-fd4f-7843-9d0e-a9bbc362c844",
             "edge_type": "SCHEDULED_TARGET",
             "properties": {}
           }

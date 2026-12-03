@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.1.4" # x-release-please-version
-requires_tap = ">=0.4.9"  # GRIFT format "1" headers (spine_version, type_versions) are read from tap 0.4.7; 0.4.9 is the floor for the fleet wave
+requires_tap = ">=0.6.4"  # the dependencies this product composes (github_core 0.15.2, administrivia 0.4.0, compliance_core 0.9.1, zizmor 0.3.0) all require tap 0.6.4, the run report (tap#1447); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a schedule that targets a collector rather than its run configuration (req-tap-cares-runconfig-selection-1). This plugin ships no migrations and no collectors.
 slug = "git_serious"
 name = "git-serious"
 description = "Visualize, track, and secure your CI/CD system — for humans and agents. A TAP product composed of github_core + identity_core + administrivia via the in-package boot record."
@@ -10,8 +10,8 @@ description = "Visualize, track, and secure your CI/CD system — for humans and
 # INSTALL deps (pyproject `dependencies`), not import-time edges. See pyproject.toml.
 depends_on = [
     { slug = "administrivia", note = "The product record seeds administrivia's admin pages beside the landing; the landing links to them." },
-    { slug = "github_core", note = "The landing, org and repository pages are GRIFT over github_core's vocabulary (searches name github_core__* types; the machinery projection is github_core's)." },
-    { slug = "zizmor", optional = true, note = "The secrets pages read zizmor's FLAGS_WORKFLOW findings onto each consuming workflow WHEN the scanner is installed (panels/secrets.py, guarded import); without it the findings column is absent, not empty. Soft: git-serious does not require the scanner." },
+    { slug = "github_core", min_version = "0.15.2", note = "The landing, org and repository pages are GRIFT over github_core's vocabulary (searches name github_core__* types; the machinery projection is github_core's). The schedule targets github_core's seeded run configuration, which first ships in 0.15.0; 0.15.2 is github_core's first release on the tap 0.6.4 run report, this plugin's floor." },
+    { slug = "zizmor", optional = true, min_version = "0.3.0", note = "The secrets pages read zizmor's FLAGS_WORKFLOW findings onto each consuming workflow WHEN the scanner is installed (panels/secrets.py, guarded import); without it the findings column is absent, not empty. Soft: git-serious does not require the scanner. 0.3.0 is zizmor's first release on tap 0.6.4." },
 ]
 
 # Pure composition — no crypto, no native deps (spec-fips.md, req-tap-plugin-manifest-v0-fips).
@@ -34,9 +34,9 @@ queries = "grift/queries.grift.json"
 [[boot.records]]
 name = "git_serious"
 description = "git-serious standing against one GitHub account: github_core (account-scoped collector) + identity_core + administrivia + the git-serious landing page. required_secrets declares the read-only github_pat."
-sha256 = "9dbb795cdb97140bf5911272378054ef943a278967a7e828992c0890112a6f2f"
+sha256 = "b449ab509cd4b8b983abb8dc31abc7f1b5e2ff3070b6267ea1fa4d433ccaa9b6"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "eca00e79b7fe1fd28a3bbc46ff850b0567bc99c3ba43844369602519f54a7737"
+sha256 = "77e12d000f2006387d712b3b065a47d4f4dcfb69510c40a9382a740af86971c8"
