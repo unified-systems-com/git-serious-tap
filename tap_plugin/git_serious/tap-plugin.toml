@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.2.0" # x-release-please-version
-requires_tap = ">=0.6.4"  # the dependencies this product composes (github_core 0.15.2, administrivia 0.4.0, compliance_core 0.9.1, zizmor 0.3.0) all require tap 0.6.4, the run report (tap#1447); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a schedule that targets a collector rather than its run configuration (req-tap-cares-runconfig-selection-1). This plugin ships no migrations and no collectors.
+requires_tap = ">=0.6.4"  # the dependencies this product composes (github_core 0.15.3, administrivia 0.4.0, compliance_core 0.9.1, zizmor 0.3.0) all require tap 0.6.4, the run report (tap#1447); 0.6.0 also refuses GRIFT headers below the record floors (spine 2, batch 2) and a schedule that targets a collector rather than its run configuration (req-tap-cares-runconfig-selection-1). This plugin ships no migrations and no collectors.
 slug = "git_serious"
 name = "git-serious"
 description = "Visualize, track, and secure your CI/CD system — for humans and agents. A TAP product composed of github_core + identity_core + administrivia via the in-package boot record."
@@ -10,7 +10,7 @@ description = "Visualize, track, and secure your CI/CD system — for humans and
 # INSTALL deps (pyproject `dependencies`), not import-time edges. See pyproject.toml.
 depends_on = [
     { slug = "administrivia", note = "The product record seeds administrivia's admin pages beside the landing; the landing links to them." },
-    { slug = "github_core", min_version = "0.15.2", note = "The landing, org and repository pages are GRIFT over github_core's vocabulary (searches name github_core__* types; the machinery projection is github_core's). The schedule targets github_core's seeded run configuration, which first ships in 0.15.0; 0.15.2 is github_core's first release on the tap 0.6.4 run report, this plugin's floor." },
+    { slug = "github_core", min_version = "0.15.3", note = "The landing, org and repository pages are GRIFT over github_core's vocabulary (searches name github_core__* types; the machinery projection is github_core's). The schedule targets the GitHub run configuration the product record declares; 0.15.3 is the release whose collector is configurable (owner, repos and initial_run_limit moved out of the envelope), so it is this plugin's floor." },
     { slug = "zizmor", optional = true, min_version = "0.3.0", note = "The secrets pages read zizmor's FLAGS_WORKFLOW findings onto each consuming workflow WHEN the scanner is installed (panels/secrets.py, guarded import); without it the findings column is absent, not empty. Soft: git-serious does not require the scanner. 0.3.0 is zizmor's first release on tap 0.6.4." },
 ]
 
@@ -34,9 +34,9 @@ queries = "grift/queries.grift.json"
 [[boot.records]]
 name = "git_serious"
 description = "git-serious standing against one GitHub account: github_core (account-scoped collector) + identity_core + administrivia + the git-serious landing page. required_secrets declares the read-only github_pat."
-sha256 = "b449ab509cd4b8b983abb8dc31abc7f1b5e2ff3070b6267ea1fa4d433ccaa9b6"
+sha256 = "0bec8584ebd3888e236c12aaa3b7fda56d3e5643334903098eb4b314d2bf1453"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "2c65f0d7c833855e5be44c9fe03512c3ec8320bae0109f11a297b02a81e0b5f0"
+sha256 = "5dfd225596f33d90ff50338a6b99082febf72df5a1b970a910d5a4cb6183206f"

@@ -162,22 +162,39 @@ From v0.2.0 git-serious requires **tap 0.6.4** (`requires_tap = ">=0.6.4"`). It 
 migrations or collectors, so neither the 0.6.0 migration reset nor the 0.6.4 run report changes its
 code. The floor moves because everything it composes moved:
 
-- **Dependencies.** github_core 0.15.2, administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.3.0
+- **Dependencies.** github_core 0.15.3, administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.3.0
   require tap 0.6.4; identity_core 0.2.0, git_core 0.2.0, computing_core 0.13.0 and sigstore_core
   0.6.0 require 0.6.0. Those are the floors in `pyproject.toml` and `tap-plugin.toml`, and both boot
-  records pin exactly those releases by tag and commit.
+  records pin exactly those releases by tag and commit. github_core's floor is 0.15.3, not its first
+  0.6.4 release (0.15.2), because 0.15.3 is the release whose collector is configurable, and the
+  product record's configuration entry is refused on a not-configurable collector.
 - **GRIFT headers.** tap 0.6.0 refuses a bundle header below the record floors, so every bundle
   states `spine_version` 2 and `batch` 2.
-- **The github_core schedule** (`grift/schedule.grift.json`) targets github_core's one
-  `not_configurable` run configuration (`01a225ae-fd4f-7843-9d0e-a9bbc362c844`, seeded by github_core's
-  `run_configuration` bundle), not the collector's derived id. tap 0.6.0 refuses a schedule that targets
-  a collector (`req-tap-cares-runconfig-selection-1`). The bundle states `schedule` 3 and
-  `SCHEDULED_TARGET` 2, the floors core declares.
-- **Boot records.** A profile that seeds a schedule must seed the configuration it targets; boot does
-  not pull it in (`req-tap-cares-runconfig-seed-guard-3`). Both records (`ci` and the `git_serious`
-  product record) therefore seed github_core's `run_configuration` bundle as their first step. The
-  product record's `fire-collector` step for `github_core:github_core` needs no `configuration`,
-  because that collector has exactly one.
+- **The GitHub run configuration.** From github_core 0.15.3 the collector is configurable: `owner`,
+  `repos` and `initial_run_limit` moved from the `github_core:collector` envelope to the run
+  configuration, and an envelope still carrying them is refused by name. The envelope holds only the
+  credential (`pat` and/or `app`, `app_slug`, `api_base_url`). github_core seeds no configuration for
+  a configurable collector (its `run_configuration` bundle now only deletes the old not_configurable
+  one, `01a225ae-fd4f-7843-9d0e-a9bbc362c844`), so the `git_serious` product record declares one in
+  its `configurations` section (`req-tap-cares-runconfig-boot`), entity_id
+  `01a23a4b-1857-7880-a905-bcd1e13a0980`, naming the `github_core:collector` envelope. Its settings
+  keep exactly what the repos-only envelope collected before (owner ruling Q49/Q52/Q53,
+  2026-12-02): scope `repositories` over `unified-systems-com/grid-fixtures-tap`,
+  `unified-systems-com/gryphon-playground-tap` and `unified-systems-com/identity-core-tap`, and
+  `initial_run_limit` 10, github_core's old default. Changing what git-serious collects is later
+  work. The record's `fire-collector` step names this configuration explicitly.
+- **The github_core schedule** (`grift/schedule.grift.json`) targets that configuration by its
+  entity_id, not the collector: tap 0.6.0 refuses a schedule that targets a collector
+  (`req-tap-cares-runconfig-selection-1`). The bundle states `schedule` 3 and `SCHEDULED_TARGET` 2,
+  the floors core declares.
+- **Boot records.** A profile that seeds a schedule must declare or seed the configuration it
+  targets; boot does not pull it in (`req-tap-cares-runconfig-seed-guard-1`, `-3`). The product record
+  declares it. The `ci` record holds no credential, so it declares no configuration and seeds every
+  git_serious bundle except `schedule`, one bundle per step. Any other profile that seeds git_serious's
+  `schedule` bundle must declare a configuration under the same entity_id. The product record still
+  seeds github_core's `run_configuration` bundle first, so the old not_configurable configuration is
+  deleted where it exists; boot cannot delete yet (tap#1502), so a grid that ran github_core 0.15.2
+  or earlier is reloaded on a fresh volume.
 
 Up to v0.1.4 git-serious required tap 0.4.9. Those releases do not boot on tap 0.6: their GRIFT
 headers are below the floors, and their schedule targets the collector.

@@ -27,18 +27,20 @@ dependencies = [
     # Every floor below is the dependency's first release that runs on tap 0.6.4 (the manifest's
     # requires_tap); the boot records pin exactly these releases.
     "git-core-tap>=0.2.0,<0.3",
-    # FLOOR 0.15.2, github_core's first release on the tap 0.6.4 run report. 0.15.0 was its 0.6
-    # reset release and ships the seeded run configuration this plugin's schedule targets
-    # (grift/schedule.grift.json); before 0.15 there is no configuration to target. The PAGES
+    # FLOOR 0.15.3, github_core's release that makes its collector configurable (owner, repos and
+    # initial_run_limit moved from the envelope to the run configuration): the product record
+    # declares the GitHub configuration this plugin's schedule targets
+    # (grift/schedule.grift.json), and 0.15.2's collector is not configurable, so boot refuses
+    # that entry on it. 0.15.2 was its first release on the tap 0.6.4 run report. The PAGES
     # need >= 0.7.0 (the repository page's GRIFT matches `github_core__pull_request` and reads
     # `github_repository.pull_requests_total`, `.custom_properties`,
     # `.custom_properties_observability` and `.pull_requests_observability`), and 0.11.0 is the
     # release whose types declare CONTAINMENT_EDGES and ship the [falsifiers] declaration
-    # (tap-plugin-github-core#151); 0.15.2 carries all of it. CEILING <0.16: the CI record boots
-    # v0.15.2, the highest line this plugin's own tests have run against. The 17-symbol check of
+    # (tap-plugin-github-core#151); 0.15.3 carries all of it. CEILING <0.16: the CI record boots
+    # v0.15.3, the highest line this plugin's own tests have run against. The 17-symbol check of
     # the entity and edge types the pages, searches and boot record reference
     # (git-serious-tap#113) was last done at v0.12.2; CI's boot-and-test is the evidence since.
-    "github-core-tap>=0.15.2,<0.16",
+    "github-core-tap>=0.15.3,<0.16",
     "identity-core-tap>=0.2.0",
     "administrivia-tap>=0.4.0",
 ]
