@@ -16,6 +16,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 _PKG_ROOT = Path(__file__).resolve().parent.parent
 _SCHEDULE = _PKG_ROOT / "grift" / "schedule.grift.json"
 _COLLECTOR = "github_core:github_core"
@@ -123,3 +125,44 @@ def test_the_ci_record_seeds_every_bundle_but_the_schedule_and_no_configuration(
     assert selected["git_serious"] == every - {"schedule"}
     plugins = [apps.get_app_config(slug) for slug in selected]
     assert seed_problems(plugins, bundles=selected) == []
+
+
+@pytest.mark.django_db(transaction=True, databases=["default", "search_readonly"])
+def test_the_schedule_bundle_persists_against_the_declared_configuration() -> None:
+    """The ci record no longer seeds `schedule`, so this seeds it for real, the way the product record boots.
+
+    The configuration is written through core's configuration service from the record's own entry
+    (as boot applies it, under the bootloader, before the bundles), then the `schedule` bundle is
+    imported through the plugin seed path, and the persisted SCHEDULED_TARGET edge must land on it.
+    """
+    import uuid
+
+    from django.apps import apps
+
+    from tap_auth.actors import BOOTLOADER, acting_as, get_builtin_actor
+    from tap_cares.models import RunConfiguration
+    from tap_cares.registry import reconcile_collector_nodes
+    from tap_cares.services import create_run_configuration
+    from tap_grid.models import Edge
+    from tap_plugins.seeding import import_failure_detail, seed_plugin
+
+    entry = _entry()
+    bootloader = get_builtin_actor(BOOTLOADER)
+    reconcile_collector_nodes()
+    with acting_as(bootloader):
+        create_run_configuration(
+            component=entry["collector"],
+            entity_id=uuid.UUID(entry["entity_id"]),
+            name=entry["name"],
+            description=entry["description"],
+            settings=entry["settings"],
+            secret_ref=entry["secret"],
+            seeded_by="boot_profile:git_serious",
+        )
+        (outcome,) = seed_plugin(apps.get_app_config("git_serious"), actor=bootloader, bundle_name="schedule")
+    assert outcome.ok, outcome.read_error or import_failure_detail(outcome.result)
+
+    assert RunConfiguration.objects.filter(entity_id=uuid.UUID(entry["entity_id"])).exists()
+    schedule = json.loads(_SCHEDULE.read_text(encoding="utf-8"))["batches"][0]["nodes"][0]["entity"]["entity_id"]
+    (edge,) = Edge.objects.filter(edge_type="SCHEDULED_TARGET", from_entity_id=uuid.UUID(schedule))
+    assert str(edge.to_entity_id) == entry["entity_id"] == _target()
