@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/unified-systems-com/git-serious-tap/compare/v0.2.0...v0.3.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **boot:** needs github_core v0.15.3 on tap 0.6.4. Operators must remove `owner`, `repos` and `initial_run_limit` from the github_core:collector envelope (github_core refuses an envelope that still carries them). A grid that ran github_core 0.15.2 or earlier must be reloaded on a fresh volume: boot cannot delete the old not_configurable configuration yet (tap#1502).
+
+### Features
+
+* **boot:** run github_core v0.15.3's configurable collector through a declared configuration ([8002d0a](https://github.com/unified-systems-com/git-serious-tap/commit/8002d0a40cec145ce52446c67d7a8a0a78a81e2f))
+
 ## [0.2.0](https://github.com/unified-systems-com/git-serious-tap/compare/v0.1.4...v0.2.0) (2026-12-03)
 
 
