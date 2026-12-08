@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/unified-systems-com/git-serious-tap/compare/v0.3.0...v0.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* raise the tap floor to v0.7.1 (tap[#1760](https://github.com/unified-systems-com/git-serious-tap/issues/1760)) ([e0d6f4b](https://github.com/unified-systems-com/git-serious-tap/commit/e0d6f4bcfaf0ed1c0ef2216cda5b87f9efa83400))
+* raise the tap floor to v0.7.1 (tap[#1760](https://github.com/unified-systems-com/git-serious-tap/issues/1760)) ([b944dae](https://github.com/unified-systems-com/git-serious-tap/commit/b944daec2bafbea7b554cf0dca277cdbfaf488d7))
+
 ## [0.3.0](https://github.com/unified-systems-com/git-serious-tap/compare/v0.2.0...v0.3.0) (2026-12-03)
 
 
