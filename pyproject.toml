@@ -24,9 +24,9 @@ dynamic = ["version"]
 # published under (github-core-tap from v0.13.0, identity-core-tap from v0.1.4,
 # administrivia-tap from v0.2.1).
 dependencies = [
-    # Every floor below is the dependency's first release that runs on tap 0.6.4 (the manifest's
-    # requires_tap); the boot records pin exactly these releases.
-    "git-core-tap>=0.2.0,<0.3",
+    # Every floor below is the dependency's release on the tap 0.7.1 fleet floor (tap#1760, the
+    # manifest's requires_tap); the boot records pin exactly these releases.
+    "git-core-tap>=0.2.1,<0.3",
     # FLOOR 0.15.3, github_core's release that makes its collector configurable (owner, repos and
     # initial_run_limit moved from the envelope to the run configuration): the product record
     # declares the GitHub configuration this plugin's schedule targets
@@ -36,13 +36,14 @@ dependencies = [
     # `github_repository.pull_requests_total`, `.custom_properties`,
     # `.custom_properties_observability` and `.pull_requests_observability`), and 0.11.0 is the
     # release whose types declare CONTAINMENT_EDGES and ship the [falsifiers] declaration
-    # (tap-plugin-github-core#151); 0.15.3 carries all of it. CEILING <0.16: the CI record boots
-    # v0.15.3, the highest line this plugin's own tests have run against. The 17-symbol check of
+    # (tap-plugin-github-core#151); 0.15.3 carries all of it, and 0.15.5 is github_core's release
+    # on the tap 0.7.1 floor (tap#1760). CEILING <0.16: the CI record boots v0.15.5, the highest
+    # line this plugin's own tests have run against. The 17-symbol check of
     # the entity and edge types the pages, searches and boot record reference
     # (git-serious-tap#113) was last done at v0.12.2; CI's boot-and-test is the evidence since.
-    "github-core-tap>=0.15.3,<0.16",
-    "identity-core-tap>=0.2.0",
-    "administrivia-tap>=0.4.0",
+    "github-core-tap>=0.15.5,<0.16",
+    "identity-core-tap>=0.2.1",
+    "administrivia-tap>=0.4.2",
 ]
 
 [project.entry-points."tap.plugins"]

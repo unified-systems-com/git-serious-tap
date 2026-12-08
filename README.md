@@ -43,8 +43,8 @@ critical of critical paths: the one that ships your software.
 
 ## Requires
 
-tap **0.6.4** or later, with github_core 0.15.3, identity_core 0.2.0, git_core 0.2.0 and
-administrivia 0.4.0 (zizmor 0.3.0 when installed). github_core 0.15.3 makes its collector
+tap **0.7.1** or later, with github_core 0.15.5, identity_core 0.2.1, git_core 0.2.1 and
+administrivia 0.4.2 (zizmor 0.4.1 when installed). github_core 0.15.3 made its collector
 configurable: the product record declares the GitHub run configuration (the repositories to collect
 and `initial_run_limit`), the boot fire and the ten-minute schedule both run it, and the
 `github_core:collector` envelope holds only the credential (`pat` and/or `app`, `app_slug`,
