@@ -158,16 +158,18 @@ OCSF proposal (R-21 — after a second forge); the plugin hitlist (R-19 — ecos
 
 ## Core Floor And Composition
 
-From v0.2.0 git-serious requires **tap 0.6.4** (`requires_tap = ">=0.6.4"`). It ships no models,
-migrations or collectors, so neither the 0.6.0 migration reset nor the 0.6.4 run report changes its
-code. The floor moves because everything it composes moved:
+From v0.2.0 git-serious required **tap 0.6.4**; from the tap#1760 fleet pass it requires **tap
+0.7.1** (`requires_tap = ">=0.7.1"`). It ships no models, migrations or collectors, so neither the
+0.6.0 migration reset, the 0.6.4 run report nor 0.7.1's storage standard changes its code. The floor
+moves because everything it composes moved, and both boot records carry 0.7.1's identity block
+(tap#1759; `grid_id` and `secret_key` from the environment):
 
-- **Dependencies.** github_core 0.15.3, administrivia 0.4.0, compliance_core 0.9.1 and zizmor 0.3.0
-  require tap 0.6.4; identity_core 0.2.0, git_core 0.2.0, computing_core 0.13.0 and sigstore_core
-  0.6.0 require 0.6.0. Those are the floors in `pyproject.toml` and `tap-plugin.toml`, and both boot
-  records pin exactly those releases by tag and commit. github_core's floor is 0.15.3, not its first
-  0.6.4 release (0.15.2), because 0.15.3 is the release whose collector is configurable, and the
-  product record's configuration entry is refused on a not-configurable collector.
+- **Dependencies.** github_core 0.15.5, administrivia 0.4.2, identity_core 0.2.1, git_core 0.2.1,
+  compliance_core 0.9.3, computing_core 0.13.1, sigstore_core 0.7.0 and zizmor 0.4.1 are each one's
+  release on the tap 0.7.1 floor. Those are the floors in `pyproject.toml` and `tap-plugin.toml`, and
+  both boot records pin exactly those releases by tag and commit. github_core's collector has been
+  configurable since 0.15.3, and the product record's configuration entry is refused on a
+  not-configurable collector.
 - **GRIFT headers.** tap 0.6.0 refuses a bundle header below the record floors, so every bundle
   states `spine_version` 2 and `batch` 2.
 - **The GitHub run configuration.** From github_core 0.15.3 the collector is configurable: `owner`,
