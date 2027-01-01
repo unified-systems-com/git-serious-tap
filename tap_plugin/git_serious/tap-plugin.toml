@@ -39,4 +39,4 @@ sha256 = "1de5d92d4454e1fec6afb53c9a281806b602c6294cea9c3a6813623e43ac8245"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "b0c14c3b8ea6160c6ba53ddc34255ae2081a71cf43668f0e3d28dfaccc6d23c9"
+sha256 = "6fa2830cbd9bd35d74e5272da28973ce180e989beb6a845992181bb691f57ae0"
