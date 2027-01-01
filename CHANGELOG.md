@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/unified-systems-com/git-serious-tap/compare/v0.4.0...v0.4.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* pin administrivia v0.5.1 ([7cc97e5](https://github.com/unified-systems-com/git-serious-tap/commit/7cc97e5c791e41d22913363fd68c99f9ff9ae6ae))
+* pin administrivia v0.5.1 ([a9fbffd](https://github.com/unified-systems-com/git-serious-tap/commit/a9fbffd5e4b62dccfeefe54ace28589164d60e59))
+
 ## [0.4.0](https://github.com/unified-systems-com/git-serious-tap/compare/v0.3.1...v0.4.0) (2027-01-01)
 
 
