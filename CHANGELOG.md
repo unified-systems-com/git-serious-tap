@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/unified-systems-com/git-serious-tap/compare/v0.3.1...v0.4.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires tap 0.10 on a fresh grid; tap 0.9 and earlier are no longer supported.
+
+### Bug Fixes
+
+* run on tap 0.10 ([48e9eaa](https://github.com/unified-systems-com/git-serious-tap/commit/48e9eaa9c10ac9fb1a0031d984dcbfc9570344cf))
+
 ## [0.3.1](https://github.com/unified-systems-com/git-serious-tap/compare/v0.3.0...v0.3.1) (2026-12-08)
 
 
