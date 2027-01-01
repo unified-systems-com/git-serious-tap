@@ -158,15 +158,18 @@ OCSF proposal (R-21 — after a second forge); the plugin hitlist (R-19 — ecos
 
 ## Core Floor And Composition
 
-From v0.2.0 git-serious required **tap 0.6.4**; from the tap#1760 fleet pass it requires **tap
-0.7.1** (`requires_tap = ">=0.7.1"`). It ships no models, migrations or collectors, so neither the
-0.6.0 migration reset, the 0.6.4 run report nor 0.7.1's storage standard changes its code. The floor
-moves because everything it composes moved, and both boot records carry 0.7.1's identity block
-(tap#1759; `grid_id` and `secret_key` from the environment):
+From v0.2.0 git-serious required **tap 0.6.4**, then **tap 0.7.1** from the tap#1760 fleet pass; it
+now requires **tap 0.10** (`requires_tap = ">=0.10.0-rc.3"`), a breaking release that boots fresh
+grids only. It ships no models, migrations or collectors, so its code does not change. The floor
+moves because everything it composes moved. Both boot records carry the identity block (tap#1759;
+`grid_id` and `secret_key` from the environment) and state `install.offline` as false, which is the
+behaviour before the key existed: plugins install from the network. The product record's GitHub
+configuration states `reconcile_authority` false and `reconcile_budget` 0, which keeps the behaviour
+before those fields existed: a run retires nothing, and with authority off the budget sets no limit:
 
-- **Dependencies.** github_core 0.15.5, administrivia 0.4.2, identity_core 0.2.1, git_core 0.2.1,
-  compliance_core 0.9.3, computing_core 0.13.1, sigstore_core 0.7.0 and zizmor 0.4.1 are each one's
-  release on the tap 0.7.1 floor. Those are the floors in `pyproject.toml` and `tap-plugin.toml`, and
+- **Dependencies.** github_core 0.16.0, administrivia 0.5.0, identity_core 0.3.0, git_core 0.3.0,
+  compliance_core 0.10.1, computing_core 0.18.0, sigstore_core 0.8.0 and zizmor 0.5.0 are each one's
+  release on tap 0.10. Those are the floors in `pyproject.toml` and `tap-plugin.toml`, and
   both boot records pin exactly those releases by tag and commit. github_core's collector has been
   configurable since 0.15.3, and the product record's configuration entry is refused on a
   not-configurable collector.
