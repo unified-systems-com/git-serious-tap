@@ -167,7 +167,7 @@ behaviour before the key existed: plugins install from the network. The product 
 configuration states `reconcile_authority` false and `reconcile_budget` 0, which keeps the behaviour
 before those fields existed: a run retires nothing, and with authority off the budget sets no limit:
 
-- **Dependencies.** github_core 0.16.0, administrivia 0.5.0, identity_core 0.3.0, git_core 0.3.0,
+- **Dependencies.** github_core 0.16.0, administrivia 0.5.1 (the first without the copy of core's entity pages), identity_core 0.3.0, git_core 0.3.0,
   compliance_core 0.10.1, computing_core 0.18.0, sigstore_core 0.8.0 and zizmor 0.5.0 are each one's
   release on tap 0.10. Those are the floors in `pyproject.toml` and `tap-plugin.toml`, and
   both boot records pin exactly those releases by tag and commit. github_core's collector has been

@@ -44,7 +44,7 @@ critical of critical paths: the one that ships your software.
 ## Requires
 
 tap **0.10.0-rc.3** or later, on a fresh grid (tap 0.10 boots no grid made by an earlier release),
-with github_core 0.16.0, identity_core 0.3.0, git_core 0.3.0 and administrivia 0.5.0 (zizmor 0.5.0
+with github_core 0.16.0, identity_core 0.3.0, git_core 0.3.0 and administrivia 0.5.1 (zizmor 0.5.0
 when installed). github_core 0.15.3 made its collector
 configurable: the product record declares the GitHub run configuration (the repositories to collect
 and `initial_run_limit`), the boot fire and the ten-minute schedule both run it, and the
