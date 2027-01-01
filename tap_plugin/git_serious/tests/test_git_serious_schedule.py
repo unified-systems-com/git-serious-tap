@@ -83,6 +83,14 @@ def test_the_configuration_keeps_the_owner_ruled_scope_and_names_the_declared_en
     assert _ENVELOPE_REF in {f"{s['scope']}:{s['key']}" for s in record["required_secrets"]}
 
 
+def test_the_configuration_states_that_a_run_retires_nothing() -> None:
+    """tap 0.10 requires both fields on a collector configuration and fills neither in. False and 0
+    keep the behaviour before they existed: a run retires nothing it no longer observes."""
+    entry = _entry()
+    assert entry["reconcile_authority"] is False
+    assert entry["reconcile_budget"] == 0
+
+
 def test_the_configuration_settings_pass_the_collectors_schema() -> None:
     """The offline check boot preflight runs on the entry (req-tap-cares-runconfig-boot-1)."""
     from tap_cares.registry import collector_registry
@@ -157,6 +165,8 @@ def test_the_schedule_bundle_persists_against_the_declared_configuration() -> No
             description=entry["description"],
             settings=entry["settings"],
             secret_ref=entry["secret"],
+            reconcile_authority=entry["reconcile_authority"],
+            reconcile_budget=entry["reconcile_budget"],
             seeded_by="boot_profile:git_serious",
         )
         (outcome,) = seed_plugin(apps.get_app_config("git_serious"), actor=bootloader, bundle_name="schedule")
