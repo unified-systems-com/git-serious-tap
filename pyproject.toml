@@ -43,7 +43,7 @@ dependencies = [
     # (git-serious-tap#113) was last done at v0.12.2; CI's boot-and-test is the evidence since.
     "github-core-tap>=0.16.0,<0.17",
     "identity-core-tap>=0.3.0",
-    "administrivia-tap>=0.5.0",
+    "administrivia-tap>=0.5.1",
 ]
 
 [project.entry-points."tap.plugins"]
